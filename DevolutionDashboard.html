@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Load Vega-Lite (all three must be the same major version) -->
+    <script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@6"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+
+    <link rel="stylesheet" type="text/css" href="dashboard_styles.css" />
+  </head>
+
+
+    <!-- Six empty places for charts, with ids c1 to c6 -->
+    <div id="charts">
+      <figure id="c1" class="chart"></figure>
+      <figure id="c2" class="chart"></figure>
+      <figure id="c3" class="chart"></figure>
+      <figure id="c4" class="chart"></figure>
+      <figure id="c5" class="chart"></figure>
+      <figure id="c6" class="chart"></figure>
+    </div>
+
+    <script>
+      // A TEMPLATE CHART: everything is the same for every chart, except the data link and title (left empty)
+      let templateSpec = {
+        $schema: "https://vega.github.io/schema/vega-lite/v6.json",
+        title: { text: "", anchor: "middle", fontSize: 16 },
+        view: { stroke: "transparent" },
+        data: {
+          url: "", // filled in by the loop
+          format: { type: "json", property: "obs" },
+        },
+        transform: [
+          { filter: "year(datum.time.value) >= 2000" }, // a conditional: keep only 2000 onwards
+        ],
+        width: 340,
+        height: 220,
+        mark: { type: "line", color: "#58b3c7" },
+        encoding: {
+          x: {
+            field: "time.value",
+            type: "temporal",
+            title: null,
+            axis: { grid: false },
+          },
+          y: { field: "obs_value.value", type: "quantitative", title: null },
+        },
+      };
+
+      let seriesCodes = [
+        "1853882369",
+        "1853882372",
+        "1853882370",
+        "1853882375",
+        "1853882371",
+        "1853882377",
+      ];
+
+      let areaNames = [
+        "Greater Manchester",
+        "Liverpool City Region",
+        "South Yorkshire",
+        "West Midlands",
+        "West Yorkshire",
+        "West of England",
+      ];
+
+      let baseUrl = "data/";
+
+      // A conditional: if the list is still empty, show a reminder on the page
+      if (seriesCodes.length === 0) {
+        document.getElementById("message").textContent =
+          "No charts yet: add your series codes to seriesCodes in the JavaScript.";
+      }
+
+      // THE LOOP: runs once for each series (i = 0, 1, 2, ... up to the length of the list)
+      for (let i = 0; i < seriesCodes.length; i++) {
+        // Make a fresh copy of the template, so each chart has its own settings
+        let spec = structuredClone(templateSpec);
+
+        // Fill in the data link and the title. `${ }` puts a value into text, like an f-string in Python.
+        spec.data.url = `${baseUrl}data_UK_Nomis-${seriesCodes[i]}.json`;
+        spec.title.text = areaNames[i];
+
+        console.log(spec.data.url); // print the link (open the browser console to check it)
+
+        // Put the chart into figure c1, c2, ... (i starts at 0, so we add 1)
+        vegaEmbed(`#c${i + 1}`, spec);
+      }
+    </script>
+  </body>
+</html>
