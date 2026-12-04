@@ -298,10 +298,16 @@
 
       <h3>Coordinates map: power plants</h3>
       <p>
-        Coming soon: power plants in Wales, sized by capacity and coloured by
-        fuel type.
+        Each circle is one of Wales's 238 onshore power plants, placed by
+        latitude and longitude, sized by capacity and coloured by fuel. Solar
+        (122 sites) and wind (68) are spread widely but are mostly small, while
+        the largest plants, such as Pembroke (gas) and Dinorwig (hydro), are few
+        and sit near the coast.
       </p>
-      <figure id="cc7-chart2" style="margin: 0"></figure>
+      <figure
+        id="cc7-chart2"
+        style="margin: 0; display: flex; justify-content: center"
+      ></figure>
     </section>
 
     <script>
@@ -346,7 +352,7 @@
       let cc7_chart1_spec = "cc7_choropleth.json";
       vegaEmbed("#cc7-chart1", cc7_chart1_spec);
 
-      let cc7_chart2_spec = "cc7_coordinates.json";
+      let cc7_chart2_spec = "cc7_points.json";
       vegaEmbed("#cc7-chart2", cc7_chart2_spec);
     </script>
   </body>

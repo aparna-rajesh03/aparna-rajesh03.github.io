@@ -1,0 +1,88 @@
+{
+  "config": {
+    "view": {"continuousWidth": 300, "continuousHeight": 300, "stroke": null},
+    "font": "Inter, Arial, sans-serif",
+    "legend": {"titleFontSize": 13, "labelFontSize": 12}
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/LAD_WLS_2026_05.json",
+        "format": {"feature": "geog", "type": "topojson"}
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": "#e3e3e3",
+        "stroke": "white",
+        "strokeWidth": 1
+      }
+    },
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/aparna-rajesh03/aparna-rajesh03.github.io/refs/heads/main/wales_power_plants.csv"
+      },
+      "mark": {
+        "type": "circle",
+        "opacity": 0.85,
+        "stroke": "white",
+        "strokeWidth": 0.8
+      },
+      "encoding": {
+        "color": {
+          "field": "fuel_category",
+          "title": "Fuel",
+          "type": "nominal",
+          "scale": {
+            "domain": ["Gas", "Hydro", "Coal", "Wind", "Solar", "Biomass"],
+            "range": [
+              "#cc79a7",
+              "#3b6fd8",
+              "#555555",
+              "#2ca58d",
+              "#e8a92b",
+              "#8e5ea2"
+            ]
+          }
+        },
+        "latitude": {"field": "latitude", "type": "quantitative"},
+        "longitude": {"field": "longitude", "type": "quantitative"},
+        "size": {
+          "field": "capacity_mw",
+          "scale": {"type": "sqrt", "range": [10, 900]},
+          "legend": {"values": [10, 100, 500, 2000]},
+          "title": "Capacity (MW)",
+          "type": "quantitative"
+        },
+        "order": {
+          "field": "capacity_mw",
+          "type": "quantitative",
+          "sort": "ascending"
+        },
+        "tooltip": [
+          {"field": "name", "title": "Power plant", "type": "nominal"},
+          {"field": "fuel_category", "title": "Fuel", "type": "nominal"},
+          {
+            "field": "capacity_mw",
+            "format": ",.0f",
+            "title": "Capacity (MW)",
+            "type": "quantitative"
+          }
+        ]
+      }
+    }
+  ],
+  "height": 480,
+  "projection": {"type": "mercator"},
+  "title": {
+    "text": "Power plants in Wales",
+    "anchor": "middle",
+    "fontSize": 18,
+    "subtitle": [
+      "Size shows capacity (MW), colour shows fuel. Onshore sites only.",
+      "Source: UK power plants dataset, PP434 course data"
+    ],
+    "subtitleFontSize": 13
+  },
+  "width": 400,
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"
+}
