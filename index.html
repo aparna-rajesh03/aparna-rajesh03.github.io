@@ -283,7 +283,25 @@
     <!-- CC7: Maps -->
     <section id="cc7" class="challenge">
       <h2>CC7. Maps</h2>
-      <p>Exploring regional data through geographic visualisations.</p>
+
+      <h3>Choropleth: unemployment by council area</h3>
+      <p>
+        Unemployment varies widely across Wales's 22 councils, from 1.5% in
+        Monmouthshire to 8.2% in Swansea (July 2024 to June 2025). Swansea and
+        Ceredigion have the highest rates, while much of rural mid and
+        south-east Wales sits below 3%.
+      </p>
+      <figure
+        id="cc7-chart1"
+        style="margin: 0 0 32px; display: flex; justify-content: center"
+      ></figure>
+
+      <h3>Coordinates map: power plants</h3>
+      <p>
+        Coming soon: power plants in Wales, sized by capacity and coloured by
+        fuel type.
+      </p>
+      <figure id="cc7-chart2" style="margin: 0"></figure>
     </section>
 
     <script>
@@ -324,6 +342,12 @@
 
       let figure_4_spec = "cc5_scraper_chart.json";
       vegaEmbed("#scraper_chart", figure_4_spec);
+
+      let cc7_chart1_spec = "cc7_choropleth.json";
+      vegaEmbed("#cc7-chart1", cc7_chart1_spec);
+
+      let cc7_chart2_spec = "cc7_coordinates.json";
+      vegaEmbed("#cc7-chart2", cc7_chart2_spec);
     </script>
   </body>
 </html>

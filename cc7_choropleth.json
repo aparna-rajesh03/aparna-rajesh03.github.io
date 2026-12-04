@@ -1,0 +1,65 @@
+{
+  "config": { "view": { "continuousWidth": 300, "continuousHeight": 300 } },
+  "layer": [
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/LAD_WLS_2026_05.json",
+        "format": { "feature": "geog", "type": "topojson" }
+      },
+      "mark": { "type": "geoshape", "fill": "#e3e3e3", "stroke": "white" }
+    },
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/jhellingsdata/LSE-PP434/main/weeks/week07/data/unemp_LAD_WLS.csv"
+      },
+      "mark": { "type": "geoshape", "stroke": "white" },
+      "encoding": {
+        "color": {
+          "field": "value",
+          "scale": { "scheme": "blues" },
+          "title": "Unemployment (%)",
+          "type": "quantitative"
+        },
+        "shape": { "field": "geo", "type": "geojson" },
+        "tooltip": [
+          {
+            "field": "geo.properties.name",
+            "title": "Local authority",
+            "type": "nominal"
+          },
+          {
+            "field": "value",
+            "format": ".1f",
+            "title": "Unemployment (%)",
+            "type": "quantitative"
+          }
+        ]
+      },
+      "transform": [
+        { "filter": "datum.date == '2025-06'" },
+        {
+          "lookup": "geo_id",
+          "as": "geo",
+          "from": {
+            "data": {
+              "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/LAD_WLS_2026_05.json",
+              "format": { "feature": "geog", "type": "topojson" }
+            },
+            "key": "properties.id"
+          }
+        }
+      ]
+    }
+  ],
+  "height": 480,
+  "projection": { "type": "mercator" },
+  "title": {
+    "text": "Unemployment rate by council area in Wales",
+    "anchor": "middle",
+    "subtitle": ["July 2024 to June 2025", "Source: ONS"],
+    "fontSize": 18,
+    "subtitleFontSize": 13
+  },
+  "width": 400,
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"
+}
