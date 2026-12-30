@@ -378,6 +378,48 @@
       </p>
     </section>
 
+    <!-- CC10: Advanced analysis and ML -->
+    <section id="cc10" class="challenge">
+      <h2>CC10. Advanced analysis and machine learning</h2>
+
+      <h3>Advanced chart: Wales GDP per person, trend and cycle</h3>
+      <figure
+        id="cc10-chart1"
+        style="margin: 0 0 32px; display: flex; justify-content: center"
+      ></figure>
+
+      <h3>Machine learning: which Welsh councils are alike?</h3>
+      <p>
+        <strong>Hypothesis:</strong> Welsh councils fall into distinct groups by
+        income and age: higher-GDP councils, older councils, and younger,
+        lower-GDP councils.
+      </p>
+      <figure
+        id="cc10-chart2"
+        style="margin: 0 0 24px; display: flex; justify-content: center"
+      ></figure>
+      <figure
+        id="cc10-chart3"
+        style="margin: 0 0 24px; display: flex; justify-content: center"
+      ></figure>
+      <p>
+        <strong>Finding:</strong> K-means found three groups: four higher-GDP
+        councils (Cardiff, Newport, Wrexham, Flintshire), eight with older
+        populations, and ten younger, lower-GDP councils, mostly in the valleys.
+      </p>
+      <p>
+        <a
+          href="https://colab.research.google.com/drive/12JZRdlxZmb4HW7aQ8RT0I-d9T90YLnM9?usp=sharing"
+          >Colab notebook: k-means</a
+        >
+        |
+        <a
+          href="https://colab.research.google.com/drive/1Ur2CZyKfTLqwT9QrV8VtaNBr4l8erLJQ?usp=sharing"
+          >Colab notebook: trend chart</a
+        >
+      </p>
+    </section>
+
     <script>
       let figure_1_spec = "wk1_chart1.json";
 
@@ -434,6 +476,10 @@
 
       let cc9_chart2_spec = "cc9_uk_like_for_like_slider.json";
       vegaEmbed("#cc9-chart2", cc9_chart2_spec);
+
+      vegaEmbed("#cc10-chart1", "cc10_wales_gdp_trend.json");
+      vegaEmbed("#cc10-chart2", "cc10_kmeans_scatter.json");
+      vegaEmbed("#cc10-chart3", "cc10_kmeans_map.json");
     </script>
   </body>
 </html>
