@@ -73,6 +73,7 @@
       <a href="#cc5">CC5 · Data</a>
       <a href="#cc6">CC6 · Dashboard</a>
       <a href="#cc7">CC7 · Maps</a>
+      <a href="#cc8">CC8 · Big Data</a>
     </nav>
     <!-- CC1: Hosting -->
     <section id="cc1" class="challenge">
@@ -310,6 +311,31 @@
       ></figure>
     </section>
 
+    <!-- CC8: Big Data -->
+    <section id="cc8" class="challenge">
+      <h2>CC8. Big Data: extracting a story from millions of prices</h2>
+
+      <p>
+        I summarised 633,000 Welsh menu prices (LSE Growth Lab, AutoCPI) into
+        yearly percentiles, showing the median and the range rather than every
+        price. Since 2019, the median Welsh latte rose from £2.50 to £3.70; fish
+        & chips nearly doubled. Medians partly reflect which venues were
+        photographed each year.
+      </p>
+
+      <h3>The price of a latte in Wales</h3>
+      <figure
+        id="cc8-chart1"
+        style="margin: 0 0 32px; display: flex; justify-content: center"
+      ></figure>
+
+      <h3>Four dishes in Wales</h3>
+      <figure
+        id="cc8-chart2"
+        style="margin: 0; display: flex; justify-content: center"
+      ></figure>
+    </section>
+
     <script>
       let figure_1_spec = "wk1_chart1.json";
 
@@ -354,6 +380,12 @@
 
       let cc7_chart2_spec = "cc7_points.json";
       vegaEmbed("#cc7-chart2", cc7_chart2_spec);
+
+      let cc8_chart1_spec = "cc8_wales_latte_range.json";
+      vegaEmbed("#cc8-chart1", cc8_chart1_spec);
+
+      let cc8_chart2_spec = "cc8_wales_four_dishes.json";
+      vegaEmbed("#cc8-chart2", cc8_chart2_spec);
     </script>
   </body>
 </html>
