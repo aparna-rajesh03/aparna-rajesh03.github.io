@@ -74,6 +74,7 @@
       <a href="#cc6">CC6 · Dashboard</a>
       <a href="#cc7">CC7 · Maps</a>
       <a href="#cc8">CC8 · Big Data</a>
+      <a href="#cc9">CC9 · Interactive</a>
     </nav>
     <!-- CC1: Hosting -->
     <section id="cc1" class="challenge">
@@ -336,6 +337,47 @@
       ></figure>
     </section>
 
+    <!-- CC9: Interactive charts -->
+    <section id="cc9" class="challenge">
+      <h2>CC9. Two interactive charts</h2>
+
+      <h3>The price of a dish in Wales</h3>
+      <p>
+        Pick a dish from the dropdown to see its median price on Welsh menus
+        since 2019. Tick the box to show the middle 80% of prices, which shows
+        how much prices vary between venues, not just the typical price.
+      </p>
+      <figure
+        id="cc9-chart1"
+        style="margin: 0 0 32px; display: flex; justify-content: center"
+      ></figure>
+
+      <h3>Like for like: how much did prices really rise?</h3>
+      <p>
+        Grey dots compare all menus; red dots compare the same venues over time.
+        Drag the slider to change the start year.
+      </p>
+      <figure
+        id="cc9-chart2"
+        style="margin: 0; display: flex; justify-content: center"
+      ></figure>
+
+      <h3>How I made these</h3>
+      <p>
+        Both charts use LSE Growth Lab AutoCPI menu prices. For chart 1, I
+        summarised Welsh prices for seven dishes into yearly percentiles in
+        Python, then used Altair parameters: a dropdown picks the dish and a
+        checkbox shows the middle 80% of prices. For chart 2, a loop compares
+        two measures of UK price change to 2025 for each start year (2019–2024):
+        all menus versus the same venues, keeping dishes matched at 50+ venues.
+        A slider picks the start year.
+        <a
+          href="https://colab.research.google.com/drive/1CAs1zYfJeX6OAe1JQ4zVKn6y15gfLHql#scrollTo=7hXAayzhqgYJ"
+          >Colab notebook</a
+        >.
+      </p>
+    </section>
+
     <script>
       let figure_1_spec = "wk1_chart1.json";
 
@@ -386,6 +428,12 @@
 
       let cc8_chart2_spec = "cc8_wales_four_dishes.json";
       vegaEmbed("#cc8-chart2", cc8_chart2_spec);
+
+      let cc9_chart1_spec = "cc9_wales_dish_dropdown.json";
+      vegaEmbed("#cc9-chart1", cc9_chart1_spec);
+
+      let cc9_chart2_spec = "cc9_uk_like_for_like_slider.json";
+      vegaEmbed("#cc9-chart2", cc9_chart2_spec);
     </script>
   </body>
 </html>
